@@ -1,0 +1,56 @@
+User can prompt -
+"Resolve checkmarx vulnerability - Work Item 7368299"
+or
+"Resolve checkmarx vulnerabilities in orig-fund-support-portal-web"
+Confirm the repo name from the user.
+
+-------------------------------------------------------------------------------------
+
+If repo not already present in the "Domains" folder
+	Then ask user to select subfolder 
+	Clone the repo into the subfolder in the "Domains" folder
+
+-------------------------------------------------------------------------------------
+
+If "feature/vul_rem" exists in the repo
+	Then checkout to "feature/vul_rem" 
+Else
+	Create a branch called "feature/vul_rem" after confirming from the user
+
+-------------------------------------------------------------------------------------
+
+Ask user if checkmarx report must be extracted or if user will give the vulnerability
+If user asks to extract checkmarx
+	Then ask for the branch
+	Extract the checkmarx report for the repo as a yml
+	Save the report in "Checkmarx_report" folder
+Else
+	Take the user given vulnerability as input
+
+-------------------------------------------------------------------------------------
+
+Use the checkmarx report or user input and feed it to remediation skill
+	Remediate SAST Vulnerabilities
+	Validate and fix build
+	Commit the "SAST Vulnerability Remediation" changes
+
+	Remediate SAST Vulnerabilities
+	Validate and fix build
+	Commit the "SCA Vulnerability Remediation" changes
+
+-------------------------------------------------------------------------------------
+
+If the build is clean
+	Ask user to push the changes
+
+-------------------------------------------------------------------------------------
+
+Confirm from user and run the pipeline with the feature branch
+If pipeline has errors
+	Fix the errors
+
+
+
+
+
+
